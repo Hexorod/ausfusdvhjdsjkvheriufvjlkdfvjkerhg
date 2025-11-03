@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Fullscreen Sandboxed Iframe</title>
+    <style>
+        /* Essential CSS to make the iframe fill the entire screen */
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent scrolls on the main page */
+        }
+        iframe {
+            display: block;
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+        The 'sandbox' attribute controls security:
+        - allow-scripts & allow-forms: allows keyboard input.
+        - By OMITTING 'allow-popups', we prevent the embedded content from opening new windows/tabs.
+    -->
+    <iframe 
+        src="https://hexorod.github.io/s/embed.html#https://tiktok.com"
+        title="External Sandboxed Content"
+        sandbox="allow-scripts allow-forms allow-same-origin allow-pointer-lock"
+    >
+        Your browser does not support iframes.
+    </iframe>
+</body>
+</html>
